@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme CSS variables ───────────────────────────────────────────────────── */
+:root {
+  /* Dark mode (default) */
+  --s900: #0d1117;
+  --s800: #161b22;
+  --s700: #21262d;
+  --s600: #30363d;
+  --s500: #3d444d;
+  --s400: #484f58;
+}
+
+html.light {
+  /* Light mode overrides */
+  --s900: #f0f4f8;
+  --s800: #ffffff;
+  --s700: #f1f5f9;
+  --s600: #e2e8f0;
+  --s500: #cbd5e1;
+  --s400: #94a3b8;
+}
+
+/* ── Light mode text color overrides ───────────────────────────────────────── */
+html.light body                             { color: #1e293b; }
+html.light .text-white                      { color: #0f172a !important; }
+html.light .text-gray-100                   { color: #0f172a !important; }
+html.light .text-gray-200                   { color: #1e293b !important; }
+html.light .text-gray-300                   { color: #334155 !important; }
+html.light .text-gray-400                   { color: #475569 !important; }
+html.light .text-gray-500                   { color: #64748b !important; }
+html.light .text-gray-600                   { color: #94a3b8 !important; }
+html.light .text-gray-700                   { color: #b0bec5 !important; }
+html.light .font-mono                       { color: inherit; }
+html.light .code-editor                     { background: #f8fafc !important; color: #1e293b !important; border-color: #e2e8f0 !important; }
+html.light .hover\:bg-surface-700\/40:hover { background-color: rgba(226, 232, 240, 0.6) !important; }
+html.light ::-webkit-scrollbar-track        { background: #f0f4f8; }
+html.light ::-webkit-scrollbar-thumb        { background: #cbd5e1; }
+html.light ::-webkit-scrollbar-thumb:hover  { background: #94a3b8; }
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply bg-surface-900 text-gray-100;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-500 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-surface-600; }
+}
+
+/* ── Components ─────────────────────────────────────────────────────────────── */
+@layer components {
+  .panel {
+    @apply bg-surface-800 border border-surface-600 rounded-lg;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-2.5 border-b border-surface-600 text-xs font-semibold uppercase tracking-widest text-gray-400;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors cursor-pointer border;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-blue/20 border-accent-blue/40 text-accent-blue hover:bg-accent-blue/30;
+  }
+
+  .btn-success {
+    @apply btn bg-accent-green/20 border-accent-green/40 text-accent-green hover:bg-accent-green/30;
+  }
+
+  .btn-danger {
+    @apply btn bg-accent-red/20 border-accent-red/40 text-accent-red hover:bg-accent-red/30;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent border-surface-500 text-gray-400 hover:text-gray-200 hover:border-surface-500;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide;
+  }
+
+  .badge-error   { @apply badge bg-accent-red/20 text-accent-red border border-accent-red/30; }
+  .badge-warning { @apply badge bg-accent-orange/20 text-accent-orange border border-accent-orange/30; }
+  .badge-success { @apply badge bg-accent-green/20 text-accent-green border border-accent-green/30; }
+  .badge-info    { @apply badge bg-accent-blue/20 text-accent-blue border border-accent-blue/30; }
+
+  .code-editor {
+    @apply w-full bg-surface-900 border border-surface-600 rounded p-3 font-mono text-xs text-gray-200 resize-none focus:outline-none focus:border-accent-blue/50 leading-relaxed;
+  }
+
+  .data-cell {
+    @apply px-3.5 py-2 text-xs border-b border-surface-700 whitespace-nowrap;
+  }
+
+  .data-header {
+    @apply px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-gray-400 border-b border-surface-600 bg-surface-700 sticky top-0 z-10;
+  }
+
+  .tab {
+    @apply px-4 py-2 text-xs font-medium border-b-2 cursor-pointer transition-colors;
+  }
+
+  .tab-active {
+    @apply tab border-accent-blue text-accent-blue;
+  }
+
+  .tab-inactive {
+    @apply tab border-transparent text-gray-400 hover:text-gray-200;
+  }
+
+  .issue-pill {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium;
+  }
+
+  /* Theme toggle switch */
+  .theme-toggle {
+    @apply relative inline-flex items-center cursor-pointer;
+  }
+  .theme-toggle input { @apply sr-only; }
+  .theme-track {
+    @apply w-9 h-5 rounded-full transition-colors bg-surface-600;
+  }
+  .theme-thumb {
+    @apply absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white transition-transform shadow;
+  }
+  input:checked ~ .theme-track { @apply bg-accent-blue/60; }
+  input:checked ~ .theme-thumb { transform: translateX(16px); }
+}
+
+/* ── Pipeline arrow animation ───────────────────────────────────────────────── */
+.pipeline-arrow {
+  animation: flow 1.5s linear infinite;
+}
+
+@keyframes flow {
+  0%   { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ── Diff highlighting ──────────────────────────────────────────────────────── */
+.diff-added   { @apply bg-accent-green/10 border-l-2 border-accent-green; }
+.diff-removed { @apply bg-accent-red/10 border-l-2 border-accent-red; }
+.diff-changed { @apply bg-accent-orange/10 border-l-2 border-accent-orange; }
+
+/* ── SQL syntax coloring ────────────────────────────────────────────────────── */
+.sql-keyword { color: #ff7b72; }
+.sql-string  { color: #a5d6ff; }
+.sql-comment { color: #8b949e; }

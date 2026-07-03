@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(npm run *)",
+      "Read(//tmp/**)",
+      "Bash(chromium-cli --help)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(node -e \"require.resolve\\('playwright-core'\\)\")",
+      "Bash(pkill -f \"vite\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 5174 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Get-Process -Id $_ -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, Path })",
+      "Bash(curl -sf http://localhost:5174/transform -o /dev/null -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:5174/src/pages/TransformationWorkbench.jsx\" -o /tmp/tw_out.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:5174/src/components/DataTable.jsx\" -o /tmp/dt_out.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(node tmp_pipeline_test.mjs)",
+      "Bash(curl -s \"http://localhost:5174/src/pages/TransformationWorkbench.jsx\" -o /tmp/tw_out2.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s http://127.0.0.1:8000/models)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, OwningProcess | ForEach-Object { $_; Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, Path, StartTime })",
+      "PowerShell(Get-Process -Id 11808 -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, Path, StartTime, @{N='CommandLine';E={\\(Get-CimInstance Win32_Process -Filter \"ProcessId=$\\($_.Id\\)\"\\).CommandLine}})",
+      "PowerShell(Stop-Process -Id 11808 -Force -Confirm:$false)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue)",
+      "Bash(curl -s \"http://localhost:5174/src/pages/QueryBuilder.jsx\" -o /tmp/qb_out.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -o /dev/null -w \"5174: %{http_code}\\\\n\" http://localhost:5174/)",
+      "Bash(curl -s -o /dev/null -w \"5173: %{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s \"http://localhost:5173/src/pages/QueryBuilder.jsx\" -o /tmp/qb_out.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:5173/src/pages/TransformationWorkbench.jsx\" -o /tmp/tw_out3.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:5173/src/pages/TransformationWorkbench.jsx\" -o /tmp/tw_out4.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:5173/src/pages/TransformationWorkbench.jsx\" -o /tmp/tw_out5.js -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(node tmp_full_pipeline_test.mjs)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5183/impact)",
+      "Bash(curl -s http://localhost:5183/src/pages/BusinessImpact.jsx)",
+      "Bash(pkill -f \"vite --port 5183\")",
+      "Bash(powershell -NoProfile -Command \"Get-Command Compress-Archive | Select-Object Source\")",
+      "Bash(node -e \"const m = require\\('lucide-react'\\); console.log\\('Network:', !!m.Network, 'Boxes:', !!m.Boxes, 'Share2:', !!m.Share2, 'GitMerge:', !!m.GitMerge\\)\")",
+      "Bash(pkill -f \"vite --port 5184\")",
+      "Bash(npm ls *)",
+      "Bash(node -e \"const m = require\\('lucide-react'\\); ['DollarSign','PieChart','BarChart3','Wallet','CalendarDays'].forEach\\(n => console.log\\(n, !!m[n]\\)\\)\")"
+    ]
+  }
+}

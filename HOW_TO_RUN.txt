@@ -1,0 +1,123 @@
+═══════════════════════════════════════════════════════════════
+  DataQA Studio — How to Run (Frontend + Backend)
+═══════════════════════════════════════════════════════════════
+
+Two terminals are required — one for the Python backend, one for
+the React frontend. Start the backend first.
+
+
+───────────────────────────────────────────────────────────────
+ FIRST-TIME SETUP  (run these once, then never again)
+───────────────────────────────────────────────────────────────
+
+Open a terminal in d:\dataQA_demo_v4 and run:
+
+    python -m venv .venv
+    .venv\Scripts\pip install fastapi uvicorn openai pydantic
+    npm install
+
+
+───────────────────────────────────────────────────────────────
+ TERMINAL 1 — Python Backend  (run every time)
+───────────────────────────────────────────────────────────────
+
+    cd d:\dataQA_demo_v4
+    .venv\Scripts\python api/server.py
+
+  ✓ You should see:
+      Provider   : NVIDIA NIM
+      Model      : meta/llama-4-maverick-17b-128e-instruct
+      INFO:     Uvicorn running on http://127.0.0.1:8000
+
+  No login required. The NVIDIA API key is built in.
+
+
+───────────────────────────────────────────────────────────────
+ TERMINAL 2 — React Frontend  (run every time)
+───────────────────────────────────────────────────────────────
+
+    cd d:\dataQA_demo_v4
+    npm run dev
+
+  ✓ You should see:
+      VITE ready
+      ➜  Local:  http://localhost:5173/
+
+  Then open:  http://localhost:5173
+
+
+───────────────────────────────────────────────────────────────
+ NVIDIA NIM CONFIG REFERENCE
+───────────────────────────────────────────────────────────────
+
+  Provider    : NVIDIA NIM (https://integrate.api.nvidia.com/v1)
+  Default model: meta/llama-4-maverick-17b-128e-instruct
+  API key     : hardcoded in api/server.py (NVIDIA_API_KEY)
+
+  To change the model, update NVIDIA_MODEL in api/server.py
+  or set the NVIDIA_MODEL environment variable before starting.
+
+  Vision models available (support screenshot paste):
+    meta/llama-4-maverick-17b-128e-instruct   ← default
+    nvidia/llama-3.2-90b-vision-instruct
+    meta/llama-3.2-11b-vision-instruct
+    nvidia/llama-3.1-nemotron-nano-vl-8b-v1
+    google/gemma-3n-e2b-it
+
+
+───────────────────────────────────────────────────────────────
+ PORT SUMMARY
+───────────────────────────────────────────────────────────────
+
+  Backend  →  http://localhost:8000   (FastAPI / Python)
+  Frontend →  http://localhost:5173   (Vite / React)
+  Health   →  http://localhost:8000/health
+  Models   →  http://localhost:8000/models
+  Usage    →  http://localhost:8000/usage
+
+
+───────────────────────────────────────────────────────────────
+ TROUBLESHOOTING
+───────────────────────────────────────────────────────────────
+
+"ModuleNotFoundError: No module named 'fastapi'"
+    → You ran `python api/server.py` without the venv.
+    → Always use:  .venv\Scripts\python api/server.py
+    → Or activate first:  .venv\Scripts\activate  then  python api/server.py
+
+"address already in use" on port 8000
+    → Find the process:  netstat -ano | findstr :8000
+    → Kill it:           taskkill /PID <pid> /F
+
+Backend still running in a terminal you already closed (force-kill it)
+    → Closing a terminal tab does NOT always kill the process inside it on
+      Windows — the old `python api/server.py` can keep running detached
+      and hold port 8000, so the new terminal's copy fails to bind.
+
+    → Step 1 — find the PID listening on port 8000:
+          netstat -ano | findstr :8000
+      The last column in the LISTENING line is the PID.
+
+    → Step 2 — force-kill it:
+          taskkill /PID <pid> /F
+
+    → Or do both in one line (type directly into cmd.exe — don't save this
+      in a .bat file, it needs single %, not %%):
+          for /f "tokens=5" %a in ('netstat -ano ^| findstr :8000 ^| findstr LISTENING') do taskkill /PID %a /F
+
+    → PowerShell equivalent:
+          Stop-Process -Id (Get-NetTCPConnection -LocalPort 8000 -State Listen).OwningProcess -Force
+
+    → Then restart the backend in Terminal 1 as usual:
+          .venv\Scripts\python api/server.py
+
+Frontend opens but Query Builder shows no AI response
+    → Check Terminal 1 — backend must be running.
+    → Open http://localhost:8000/health — must return {"status":"ok"}.
+    → Check http://localhost:8000/models — should list vision models.
+
+NVIDIA API rate limit error (429)
+    → Switch to a smaller model in the Query Builder dropdown.
+    → meta/llama-3.2-11b-vision-instruct has lighter rate limits.
+
+═══════════════════════════════════════════════════════════════
